@@ -1,27 +1,39 @@
-# main.py — перший бій у Dungeon Code
+# main.py — арена с тремя врагами
 from heroes import Hero
 from enemies import Enemy
+from main_random_enemy import ENEMY_DATA
 
 hero = Hero("Nova", "Маг")
-enemy = Enemy("Гоблін", 60, 9)
 
 print("Герой:", hero)
-print("Ворог:", enemy)
+print("\n=== АРЕНА ===")
 
-round_no = 1
-while hero.is_alive() and enemy.is_alive():
-    print(f"\n--- Раунд {round_no} ---")
+defeated = 0
 
-    damage = hero.hit(enemy)
-    print(f"{hero.name} б'є {enemy.name}: -{damage}  (у ворога {enemy.hp} HP)")
+for data in ENEMY_DATA:
+    enemy = Enemy(**data)
 
-    if enemy.is_alive():
-        damage = enemy.hit(hero)
-        print(f"{enemy.name} б'є {hero.name}: -{damage}  (у героя {hero.hp} HP)")
+    print("\nНа арену выходит:", enemy)
 
-    round_no += 1
+    round_no = 1
 
-if hero.is_alive():
-    print(f"\nПеремога! {hero.name} залишився з {hero.hp} HP.")
-else:
-    print(f"\nПоразка... {enemy.name} переміг.")
+    while hero.is_alive() and enemy.is_alive():
+        print(f"\n--- Раунд {round_no} ---")
+
+        damage = hero.hit(enemy)
+        print(f"{hero.name} б'є {enemy.name}: -{damage} HP")
+
+        if enemy.is_alive():
+            damage = enemy.hit(hero)
+            print(f"{enemy.name} б'є {hero.name}: -{damage} HP")
+
+        round_no += 1
+
+    if hero.is_alive():
+        print(f"{enemy.name} переможений!")
+        defeated += 1
+    else:
+        print("Поразка! Герой загинув.")
+        break
+
+print(f"\nПереможено ворогів: {defeated} з {len(ENEMY_DATA)}")
